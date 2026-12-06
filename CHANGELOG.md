@@ -10,9 +10,9 @@ just this package's own surface: a backend contract repoint is always a major.
 
 ## [2.2.3] - 2026-12-06
 
-**Patch.** Tracks `prompt-engine-m8` `2.2.2` and clears the dependency
-advisories. The contract stays `prompt-engine-m8@2.1.0`, range
-`>=2.1.0 <3.0.0`, and no peer or dependency range changes.
+**Patch.** Tracks `prompt-engine-m8` `2.2.2`, `@mano8/astro-ui-m8` `1.5.4`
+and `@mano8/astro-auth-m8` `2.7.3`, and clears the dependency advisories. The
+contract stays `prompt-engine-m8@2.1.0`, range `>=2.1.0 <3.0.0`.
 
 ### Changed
 
@@ -27,6 +27,11 @@ advisories. The contract stays `prompt-engine-m8@2.1.0`, range
 - `contracts/prompt-engine-m8.openapi.json` is refreshed from the `v2.2.2`
   tag with `verify:contract-drift --write`. The diff is `info.version`
   `2.2.1` → `2.2.2`, and the gate reads no drift.
+- **`@mano8/astro-ui-m8` `^1.5.3` → `^1.5.4` and `@mano8/astro-auth-m8`
+  `^2.7.2` → `^2.7.3`** (peer and dev dependency), the published releases
+  that clear their own advisories and move to the Node 26 baseline (npm
+  `latest` `1.5.4` and `2.7.3`, read back 2026-12-06). Floors only rise to
+  published releases; no export changes.
 
 ### Security
 
