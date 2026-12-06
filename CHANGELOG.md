@@ -8,6 +8,35 @@ just this package's own surface: a backend contract repoint is always a major.
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-12-06
+
+**Patch.** Tracks `prompt-engine-m8` `2.2.2` and clears the dependency
+advisories. The contract stays `prompt-engine-m8@2.1.0`, range
+`>=2.1.0 <3.0.0`, and no peer or dependency range changes.
+
+### Changed
+
+- **Tested service version `2.2.1` → `2.2.2`**
+  (`PROMPT_ENGINE_M8_TESTED_SERVICE_VERSION`, `package.json`
+  `testedServiceVersion`, README, `REPOSITORY_CONTEXT.md`, the preview
+  gallery's `/meta` stub). `prompt-engine-m8` 2.2.2 moves dependencies only
+  (`fastapi-m8` 4.6.2, `auth-sdk-m8` 3.2.3); its published
+  `contracts/openapi.json` differs from 2.2.1's in `info.version` alone. 2.2.2
+  was published and read back from Docker Hub on 2026-12-06 (in-container
+  `__version__` `2.2.2`).
+- `contracts/prompt-engine-m8.openapi.json` is refreshed from the `v2.2.2`
+  tag with `verify:contract-drift --write`. The diff is `info.version`
+  `2.2.1` → `2.2.2`, and the gate reads no drift.
+
+### Security
+
+- **`npm audit` clean.** The lock carried 19 advisories (1 critical, 6 high),
+  so `npm audit --audit-level=high` failed. `npm audit fix` (no `--force`)
+  moves them inside the existing ranges, lock only: among others `astro`
+  7.4.14, `vite` 8.4.1, `undici` 8.14.1, `source-map-js` 1.3.0, and `vitest`
+  4.1.12 with `@vitest/coverage-v8` 4.1.12 (the pair pin each other exactly).
+  This includes and supersedes Dependabot #27, #28, #29 and #30.
+
 ### Fixed
 
 - **The dependency compatibility gate runs `npm ls` without a shell.**
@@ -16,8 +45,15 @@ just this package's own surface: a backend contract repoint is always a major.
   (`spawn-shell-true`) flags. It now runs the npm that is running it, or the
   npm bundled beside this Node, through `process.execPath`.
   `tests/dependency-compat.test.ts` covers that path by running the gate
-  with `npm_execpath` removed. Neither file is in the published tarball, so
-  no release is owed. Byte-identical across the fleet's npm repositories.
+  with `npm_execpath` removed. Neither file is in the published tarball.
+  Byte-identical across the fleet's npm repositories.
+
+### CI
+
+- **Node 26.14.0 (Active LTS) is the baseline.** `astro` 7.4.6 and later
+  (the advisory fix) require Node `>=22.23.4`, above the old `22.18.0`. The
+  Quality, Security and coverage jobs and the npm publish run on 26.14.0;
+  the test matrix is `22.23.4` (Astro's floor), `24.x` and `26.14.0`.
 
 ## [2.2.2] - 2026-09-27
 
