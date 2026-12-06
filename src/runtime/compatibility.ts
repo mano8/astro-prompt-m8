@@ -12,10 +12,11 @@ export const PROMPT_ENGINE_M8_CONTRACT = `${PROMPT_ENGINE_M8_CONTRACT_ID}@${PROM
 // on the 1.x baseline when the contract moved to 2.0.0, which made this guard
 // reject the very service it targets — hence the rule it now follows: the floor
 // moves whenever the contract axis does. The tested version is simply the
-// newest published service this client was exercised against: 2.2.2, whose
-// published OpenAPI differs from 2.1.0's in ``info.version`` alone (2.2.2 moves
-// only dependencies: fastapi-m8 4.6.2, auth-sdk-m8 3.2.3).
-export const PROMPT_ENGINE_M8_TESTED_SERVICE_VERSION = "2.2.2";
+// newest published service this client was exercised against: 2.2.3, whose
+// published OpenAPI differs from 2.1.0's in ``info.version`` alone (2.2.2 and
+// 2.2.3 move only dependencies: fastapi-m8 4.6.2 then 4.7.0, auth-sdk-m8 3.2.3
+// then 3.3.0).
+export const PROMPT_ENGINE_M8_TESTED_SERVICE_VERSION = "2.2.3";
 export const PROMPT_ENGINE_M8_MIN_SERVICE_VERSION = "2.1.0";
 export const PROMPT_ENGINE_M8_MAX_SERVICE_VERSION_EXCLUSIVE = "3.0.0";
 export const PROMPT_ENGINE_M8_SERVICE_VERSION_RANGE = `>=${PROMPT_ENGINE_M8_MIN_SERVICE_VERSION} <${PROMPT_ENGINE_M8_MAX_SERVICE_VERSION_EXCLUSIVE}`;
