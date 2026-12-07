@@ -192,7 +192,7 @@ export function installServiceStub(): typeof globalThis.fetch {
       return json({
         contract_name: "prompt-engine-m8",
         contract_version: "2.1.0",
-        service_version: "2.2.3",
+        service_version: "2.2.4",
         service_name: "prompt-engine-m8"
       });
     }
