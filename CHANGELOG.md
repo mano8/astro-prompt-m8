@@ -8,6 +8,27 @@ just this package's own surface: a backend contract repoint is always a major.
 
 ## [Unreleased]
 
+## [2.2.5] - 2026-12-07
+
+**Patch.** Tracks `prompt-engine-m8` `2.2.4` and `@mano8/astro-auth-m8`
+`2.7.5`. The contract stays `prompt-engine-m8@2.1.0`, range `>=2.1.0 <3.0.0`.
+
+### Changed
+
+- **Tested service version `2.2.3` → `2.2.4`**
+  (`PROMPT_ENGINE_M8_TESTED_SERVICE_VERSION`, `package.json`
+  `testedServiceVersion`, README, the preview stub's `/meta`).
+  `prompt-engine-m8` 2.2.4 is the `fa-auth-m8` 2.4.0 cascade: only its
+  compose stacks and `__version__` move, and `CONTRACT_VERSION` stays `2.1.0`,
+  so the MIN, MAX and contract constants stay. 2.2.4 was published and read
+  back from Docker Hub on 2026-12-07 (in-container `__version__` `2.2.4`).
+- **`contracts/prompt-engine-m8.openapi.json`** is `prompt-engine-m8`'s
+  `contracts/openapi.json` at `v2.2.4`, which differs from the 2.2.3 copy in
+  `info.version` alone.
+- **`@mano8/astro-auth-m8` `^2.7.4` → `^2.7.5`** (peer and dev dependency),
+  the published release that tracks `fa-auth-m8` 2.4.0 (npm `latest` `2.7.5`,
+  read back 2026-12-07). README floor follows.
+
 ## [2.2.4] - 2026-12-06
 
 **Patch.** Tracks `prompt-engine-m8` `2.2.3` and `@mano8/astro-auth-m8`

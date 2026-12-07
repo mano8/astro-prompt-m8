@@ -46,7 +46,7 @@ range `>=2.1.0 <3.0.0`; see `promptEngineM8` in `package.json`).
 ## Backend contract
 
 This package targets the `prompt-engine-m8@2.1.0` API contract and was tested
-against `prompt-engine-m8` service version `2.2.3`. Supported backend service
+against `prompt-engine-m8` service version `2.2.4`. Supported backend service
 versions are `>=2.1.0 <3.0.0`.
 
 `PromptProvider` runs this preflight automatically, once per session: it calls
