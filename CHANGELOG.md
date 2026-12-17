@@ -32,6 +32,23 @@ just this package's own surface: a backend contract repoint is always a major.
   read back 2026-12-17, provenance attached). The lock moves that one
   package.
 
+### Security
+
+- **`css-what` `7.0.0` → `8.1.0`** through an npm `overrides` entry
+  (`"css-what": "^8.1.0"`). It closes
+  [GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4),
+  [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942) and
+  [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff)
+  (moderate: raw CSS delimiters re-emitted in selectors, and deeply nested
+  selectors exhausting the call stack), which reached the tree through
+  `astro` → `svgo` → `css-select`. `svgo` `4.1.0`, its latest release, still
+  asks for `^7.0.0`, so only an override reaches the fix. `8.x` exports the
+  same `parse`, `stringify`, `isTraversal` and types as `7.0.0`'s ESM build
+  and drops only the CommonJS build, which `svgo` and `css-select` never load.
+  `npm audit` now reports no vulnerability. The override shapes this
+  repository's own installs only: npm ignores a dependency's `overrides`, so
+  a host is unaffected.
+
 ## [2.2.5] - 2026-12-07
 
 **Patch.** Tracks `prompt-engine-m8` `2.2.4` and `@mano8/astro-auth-m8`
