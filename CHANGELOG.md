@@ -8,6 +8,30 @@ just this package's own surface: a backend contract repoint is always a major.
 
 ## [Unreleased]
 
+## [2.2.6] - 2026-12-17
+
+**Patch.** Tracks `prompt-engine-m8` `2.2.6` and `@mano8/astro-auth-m8`
+`2.8.0`. The contract stays `prompt-engine-m8@2.1.0`, range `>=2.1.0 <3.0.0`.
+
+### Changed
+
+- **Tested service version `2.2.4` → `2.2.6`**
+  (`PROMPT_ENGINE_M8_TESTED_SERVICE_VERSION`, `package.json`
+  `testedServiceVersion`, README, REPOSITORY_CONTEXT, the preview stub's
+  `/meta`). `prompt-engine-m8` 2.2.5 and 2.2.6 move only dependencies and
+  compose stacks (`fastapi-m8` 4.8.1, `auth-sdk-m8` 3.4.1, `fa-auth-m8`
+  2.5.1), and `CONTRACT_VERSION` stays `2.1.0`, so the MIN, MAX and contract
+  constants stay. 2.2.6 was published and read back from Docker Hub on
+  2026-12-16 (in-image `__version__` `2.2.6`).
+- **`contracts/prompt-engine-m8.openapi.json`** is `prompt-engine-m8`'s
+  `contracts/openapi.json` at `v2.2.6`, which differs from the 2.2.4 copy in
+  `info.version` alone.
+- **`@mano8/astro-auth-m8` `^2.7.5` → `^2.8.0`** (peer and dev dependency),
+  the published release that tracks `fa-auth-m8` 2.5.2 and isolates
+  identities across sign-in, sign-out and other tabs (npm `latest` `2.8.0`,
+  read back 2026-12-17, provenance attached). The lock moves that one
+  package.
+
 ## [2.2.5] - 2026-12-07
 
 **Patch.** Tracks `prompt-engine-m8` `2.2.4` and `@mano8/astro-auth-m8`
